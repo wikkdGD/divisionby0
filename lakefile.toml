@@ -1,0 +1,10 @@
+name = "divisionby0"
+version = "0.1.0"
+defaultTargets = ["divisionby0"]
+
+[[lean_lib]]
+name = "Divisionby0"
+
+[[lean_exe]]
+name = "divisionby0"
+root = "Main"
