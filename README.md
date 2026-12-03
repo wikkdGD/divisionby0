@@ -8,6 +8,6 @@ inf is a divergence
 
 also, keep in mind that Ξ(x) ∉ ℝ and Ξ(x) ≠ ∞ in any sense (kinda like √-1)
 
-the code is in /Divisionby0/Basic.lean
+the code is Divisionby0.lean
 
 if you have any questions or feedback, my discord: igoryt1
