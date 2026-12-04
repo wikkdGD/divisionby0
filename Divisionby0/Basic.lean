@@ -19,12 +19,13 @@ instance : Repr ForbNum where
 
 def ForbNum.div : ForbNum → ForbNum → ForbNum
   | num x, num 0 => Ξ(x)
+  | num 0, num x => if x = 1 then num 0 else Ξ⁻¹(x)
   | Ξ(x), num y =>
       if x ≠ 0 && y == 0 then Ξ(x)
       else if x == 0 && y ≠ 0 then Ξ(0)
       else if x == 0 && y == 0 then Ξ(1)
       else Ξ(x/y)
-  | num x, Ξ(y) => if x == 0 && y == 0 then num 0 else Ξ⁻¹(y)
+  | num x, Ξ(y) => if (x == 0 && y == 0) || y == 1 then num 0 else Ξ⁻¹(y)
   | Ξ(x), Ξ(y) => num (x / y)
   | Ξ⁻¹(x), Ξ(y) => Ξ⁻¹(x * y)
   | Ξ(x), Ξ⁻¹(y) => Ξ(x * y)
@@ -123,11 +124,18 @@ def ForbNum.pow : ForbNum → ForbNum → ForbNum
   | Ξ(_), Ξ⁻¹(y) =>
       if y == 1 || y == 0 then num (1)
       else inf
-  | num x,  num y => if y < 0 then num (1 / (x ^ y.natAbs)) else num (x ^ y.natAbs)
+  | num x,  num y => num (x ^ (y).natAbs)
   | _,      _      => inf
 
 instance : HPow ForbNum ForbNum ForbNum where
   hPow := ForbNum.pow
+
+def eqMath : ForbNum → ForbNum → Prop
+  | Ξ⁻¹(x), num 0 => if x == 1 then True else False   --because Ξ⁻¹(x) is some value, when multiplied by Ξ(x) returning 1, Ξ⁻¹(1) * Ξ(1) = 1, and Ξ(1) * 0 = 1, therefore Ξ⁻¹(1) = 0
+  | num 0, Ξ⁻¹(x) => if x == 1 then True else False
+  | a,      b     => a = b
+
+infix:50 " ≈ " => eqMath
 
 -- === theorems ===
 
@@ -156,8 +164,10 @@ theorem xi_mul_non_zero (x y : Int) (hy : y ≠ 0) : Ξ(x) * (num y) = Ξ(x * y)
     | succ n => rfl
   | negSucc n => rfl
 
-theorem inv_xi_div_inv_xi (x y : Int) : Ξ⁻¹(x) / Ξ⁻¹(y) = num (y / x) := by
+theorem inv_xi_ne_zero : num 1 / Ξ(1) = num 0 := by
   rfl
+
+theorem inv_xi_0 : Ξ⁻¹(1) ≈ num 0 := trivial
 
 #eval Ξ(0) * num 0
 #eval Ξ(5) - Ξ(5)
@@ -165,6 +175,5 @@ theorem inv_xi_div_inv_xi (x y : Int) : Ξ⁻¹(x) / Ξ⁻¹(y) = num (y / x) :=
 #eval num 0 ^ num (-3)
 #eval num 0 ^ Ξ(1)
 #eval Ξ(3) ^ Ξ(1)
-#eval num (2) ^ num (-3)
 #eval Ξ⁻¹(3) * Ξ⁻¹(5)
-#eval num (1) + Ξ⁻¹(1)
+#eval num (5) + Ξ⁻¹(1)
