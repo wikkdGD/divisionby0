@@ -2,6 +2,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Tactic.NormNum
 
 open Classical
 
@@ -11,10 +12,10 @@ inductive ForbNum where
   | xi     : ℝ → ForbNum
   | inv_xi : ℝ → ForbNum
 
-open ForbNum
-
 notation "Ξ(" x ")"   => ForbNum.xi x
 notation "Ξ⁻¹(" x ")" => ForbNum.inv_xi x
+
+open ForbNum
 
 noncomputable def ForbNum.div : ForbNum → ForbNum → ForbNum
   | num x, num y =>
