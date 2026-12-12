@@ -8,3 +8,7 @@ name = "Divisionby0"
 [[lean_exe]]
 name = "divisionby0"
 root = "Main"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
