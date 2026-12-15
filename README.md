@@ -13,6 +13,4 @@ also, keep in mind that Ξ(x) ∉ ℝ and Ξ(x) ≠ ∞ in any sense (kinda like
 
 the code is Basic.lean in /Divisionby0/Basic.lean
 
-if you have any questions or feedback, my twitter: @wikkdGD
-
 (and if the code looks ai, then youre right: i did use gemini cuz i suck at lean 4 😭)
